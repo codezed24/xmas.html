@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Christmas Greeting</title>
+
+<style>
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5efe7;
+    overflow-x: hidden;
+}
+
+/* FIRST PAGE - ENVELOPE */
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: radial-gradient(circle, #31533c, #102719 85%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-container {
+    width: 90%;
+    max-width: 500px;
+}
+
+.envelope-subtitle {
+    color: #f5d99b;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 50px;
+}
+
+/* ENVELOPE */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 210px;
+    margin: auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e4d2b5;
+    border-radius: 5px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 180px;
+    left: 5%;
+    top: 10px;
+    background: #fff9ed;
+    color: #31533c;
+    padding: 25px 5px;
+    z-index: 2;
+    transition: transform 1.3s ease;
+}
+
+.letter p {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.letter h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 15px 0;
+    line-height: 1.4;
+}
+
+.letter span {
+    color: #b52626;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* ENVELOPE FRONT */
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #a72d2d;
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* ENVELOPE FLAP */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #c7473c;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 60%
+    );
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+/* CHRISTMAS SEAL */
+.wax-seal {
+    position: absolute;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background: #d5b15c;
+    border: 3px solid #f6dc9d;
+    border-radius: 50%;
+    color: #a72d2d;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    transition: opacity .4s ease;
+}
+
+/* ENVELOPE OPENING ANIMATION */
+.envelope-screen.opening .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-screen.opening .wax-seal {
+    opacity: 0;
+}
+
+.envelope-screen.opening .letter {
+    transform: translateY(-130px);
+    transition-delay: .4s;
+}
+
+/* OPEN BUTTON */
+.open-button {
+    margin-top: 65px;
+    padding: 16px 35px;
+    background: transparent;
+    border: 1px solid #e6c77d;
+    color: #f5e5c6;
+    font-size: 12px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: #e6c77d;
+    color: #173323;
+}
+
+.envelope-note {
+    color: #e6c77d;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* CHRISTMAS NOTE PAGE */
+.message-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        linear-gradient(rgba(15, 45, 28, .85),
+                        rgba(15, 45, 28, .92)),
+        url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.message-content {
+    max-width: 700px;
+    width: 100%;
+    padding: 50px 25px;
+    border: 2px solid #d8b765;
+    outline: 1px solid #d8b765;
+    outline-offset: 8px;
+    background: rgba(20, 38, 25, .55);
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.christmas-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.message-content h1 {
+    color: #e6c77d;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.message-content h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1.5;
+    color: #fff5df;
+    margin: 25px 0;
+}
+
+.message-content p {
+    color: #e6d9bd;
+    font-size: 14px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+.decoration {
+    color: #e6c77d;
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+.back-button {
+    margin-top: 30px;
+    padding: 13px 28px;
+    border: 1px solid #e6c77d;
+    color: #e6c77d;
+    background: transparent;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #e6c77d;
+    color: #173323;
+}
+
+/* HIDDEN MESSAGE BEFORE OPENING */
+.message-screen {
+    display: none;
+}
+
+.message-screen.show {
+    display: flex;
+}
+
+/* SNOW EFFECT */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 20;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+    .envelope {
+        width: 280px;
+        height: 185px;
+    }
+
+    .letter {
+        height: 160px;
+        padding: 20px 5px;
+    }
+
+    .letter h2 {
+        font-size: 19px;
+    }
+
+    .wax-seal {
+        top: 82px;
+    }
+
+    .envelope-screen.opening .letter {
+        transform: translateY(-110px);
+    }
+
+    .message-content h1 {
+        font-size: 28px;
+    }
+
+    .message-content h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE: CHRISTMAS ENVELOPE -->
+<div class="envelope-screen" id="envelopeScreen">
+
+    <div class="envelope-container">
+
+        <p class="envelope-subtitle">
+            A SPECIAL CHRISTMAS GREETING
+        </p>
+
+        <div class="envelope" onclick="openEnvelope()">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+                <p>SEASON'S GREETINGS</p>
+
+                <h2>
+                    MERRY CHRISTMAS
+                    AND HAPPY NEW YEAR
+                </h2>
+
+                <span>With Love ♡</span>
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="wax-seal">
+                ✦
+            </div>
+
+        </div>
+
+        <button class="open-button" onclick="openEnvelope()">
+            OPEN ENVELOPE
+        </button>
+
+        <p class="envelope-note">
+            ✦ CLICK TO OPEN YOUR CHRISTMAS NOTE ✦
+        </p>
+
+    </div>
+</div>
+
+
+<!-- SECOND PAGE: CHRISTMAS MESSAGE -->
+<section class="message-screen" id="messageScreen">
+
+    <div class="message-content">
+
+        <div class="christmas-icon">
+            🎄 🎁 ❄️
+        </div>
+
+        <p>SPREADING LOVE AND CHRISTMAS CHEER</p>
+
+        <div class="decoration">
+            ✦ ───────── ✦
+        </div>
+
+        <h1>
+            MERRY CHRISTMAS
+            AND HAPPY NEW YEAR!
+        </h1>
+
+        <div class="decoration">
+            ❄️ ✨ ❄️
+        </div>
+
+        <h2>
+            NAMAMASKO PO,<br>
+            AKONG PINASKUHAN!
+        </h2>
+
+        <div class="decoration">
+            ✦ ───────── ✦
+        </div>
+
+        <p>
+            MAY YOUR HOLIDAYS BE FILLED WITH
+            JOY, LOVE, BLESSINGS, AND HAPPINESS!
+        </p>
+
+        <button class="back-button" onclick="goBack()">
+            BACK TO ENVELOPE
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+function openEnvelope() {
+
+    const screen = document.getElementById("envelopeScreen");
+    const message = document.getElementById("messageScreen");
+
+    if (screen.classList.contains("opening")) {
+        return;
+    }
+
+    // Start envelope animation
+    screen.classList.add("opening");
+
+    // Hide envelope and display Christmas message
+    setTimeout(function() {
+
+        screen.classList.add("hide");
+
+        message.classList.add("show");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 1800);
+}
+
+
+// BACK TO ENVELOPE
+function goBack() {
+
+    const screen = document.getElementById("envelopeScreen");
+    const message = document.getElementById("messageScreen");
+
+    message.classList.remove("show");
+
+    screen.classList.remove("hide");
+    screen.classList.remove("opening");
+
+}
+
+
+// SNOW ANIMATION
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.opacity = Math.random();
+    snow.style.fontSize = (Math.random() * 15 + 10) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(function() {
+        snow.remove();
+    }, 10000);
+
+}
+
+setInterval(createSnow, 300);
+
+</script>
+
+</body>
+</html>
